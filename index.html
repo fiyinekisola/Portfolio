@@ -5,59 +5,548 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta
     name="description"
-    content="Fiyin Ekisola is a student frontend software developer who builds with JavaScript, React, TypeScript, and Python."
+    content="Fiyin Ekisola is a student frontend developer building with JavaScript, React, TypeScript, and Python."
   >
-  <title>Fiyin Ekisola | Student Frontend Developer</title>
+  <meta name="theme-color" content="#f7f7f2">
+  <title>Fiyin Ekisola — Frontend Developer</title>
+
   <style>
-    body {
-      max-width: 760px;
-      margin: 4rem auto;
-      padding: 0 1rem;
-      font: 1.1rem/1.6 system-ui, sans-serif;
-      color: #222;
+    :root {
+      color-scheme: light;
+      --background: #f7f7f2;
+      --surface: #fff;
+      --text: #20221f;
+      --muted: #686c65;
+      --accent: #496b52;
+      --accent-soft: #e7eee5;
+      --border: #e5e7df;
+      --shadow: 0 18px 50px rgb(32 34 31 / 7%);
     }
 
-    h1 {
-      line-height: 1.1;
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #171a17;
+      --surface: #202520;
+      --text: #f0f2ed;
+      --muted: #b1b8ae;
+      --accent: #a8d5a9;
+      --accent-soft: #29382b;
+      --border: #343b34;
+      --shadow: 0 18px 50px rgb(0 0 0 / 20%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 85% 5%, var(--accent-soft), transparent 32rem),
+        var(--background);
+      color: var(--text);
+      font: 1rem/1.7 system-ui, sans-serif;
+      transition: background-color 180ms ease, color 180ms ease;
     }
 
     a {
-      color: #0759c7;
+      color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: min(100% - 2.5rem, 960px);
+      margin-inline: auto;
+    }
+
+    header {
+      padding-block: 1.25rem;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      font-weight: 750;
+      letter-spacing: -0.04em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover,
+    .text-link:hover {
+      color: var(--accent);
+    }
+
+    .theme-toggle,
+    .menu-toggle {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .theme-toggle {
+      padding: 0.5rem 0.8rem;
+      font-size: 0.85rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      padding: 0.45rem 0.75rem;
+    }
+
+    .hero {
+      padding-block: clamp(5rem, 12vw, 9rem) 5rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0 0 1.2rem;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 1.5rem;
+      height: 2px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1,
+    h2,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin-bottom: 1.25rem;
+      font-size: clamp(3rem, 8vw, 6.4rem);
+      line-height: 0.98;
+      letter-spacing: -0.075em;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .intro {
+      max-width: 620px;
+      margin-bottom: 2rem;
+      color: var(--muted);
+      font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0.7rem 1.1rem;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--background);
+      font-weight: 650;
+      text-decoration: none;
+      transition: transform 160ms ease, opacity 160ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    section {
+      padding-block: 2.6rem;
+      scroll-margin-top: 2rem;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      letter-spacing: -0.05em;
+    }
+
+    .section-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: -0.035em;
+    }
+
+    .card p {
+      margin-bottom: 1.2rem;
+      color: var(--muted);
+    }
+
+    .project-number {
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .text-link {
+      color: var(--accent);
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.2rem;
+    }
+
+    .skill {
+      padding: 0.5rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 0.92rem;
+    }
+
+    .about-copy {
+      max-width: 680px;
+      color: var(--muted);
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: clamp(1.5rem, 5vw, 2.5rem);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-card p {
+      max-width: 480px;
+      margin: 0.6rem 0 0;
+      color: var(--muted);
+    }
+
+    footer {
+      padding-block: 2.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 1.5rem, 960px);
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 4.5rem;
+        right: 0.75rem;
+        left: 0.75rem;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0.5rem;
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 0.75rem;
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-card {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
+
 <body>
+  <header class="container">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home">Fiyin Ekisola</a>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          Dark mode
+        </button>
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          Menu
+        </button>
+      </div>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
   <main>
-    <h1>Fiyin Ekisola</h1>
-    <p>
-      I’m a student frontend software developer who enjoys building
-      useful, user-friendly web experiences.
-    </p>
+    <section class="hero container" id="home">
+      <p class="eyebrow">Student · Frontend Developer</p>
+      <h1>Building thoughtful things for the <span>web.</span></h1>
+      <p class="intro">
+        I’m Fiyin, a student frontend software developer who enjoys turning ideas
+        into useful, easy-to-use web experiences. I work with JavaScript, React,
+        TypeScript, and Python.
+      </p>
+      <div class="hero-actions">
+        <a class="button" href="#projects">Explore my projects</a>
+        <a class="button secondary" href="mailto:fiyinekisola@gmail.com">Get in touch</a>
+      </div>
+    </section>
 
-    <h2>Skills</h2>
-    <p>JavaScript, React, TypeScript, and Python.</p>
+    <section class="container" id="projects">
+      <div class="section-heading">
+        <h2>Selected projects</h2>
+        <span class="section-note">Things I’ve been building</span>
+      </div>
 
-    <h2>Projects</h2>
-    <ul>
-      <li>
-        <a href="https://github.com/FlashFlow-Study/FlashFlow">FlashFlow</a>
-        — a flashcard study and revision app with spaced repetition,
-        practice, and speaking features for language learners.
-      
-        <a href="https://github.com/FlashFlow-Study/NoteMaster">NoteMaster</a>
-        — a note-taking project.
-      </li>
-    </ul>
+      <div class="project-grid">
+        <article class="card">
+          <div class="card-top">
+            <h3>FlashFlow</h3>
+            <span class="project-number">01</span>
+          </div>
+          <p>
+            A flashcard study and revision app with spaced repetition, practice,
+            and speaking features for language learners.
+          </p>
+          <a
+            class="text-link"
+            href="https://github.com/FlashFlow-Study/FlashFlow"
+            target="_blank"
+            rel="noreferrer"
+          >View on GitHub ↗</a>
+        </article>
 
-    <h2>About</h2>
-    <p>
-      I’m currently studying software development and building my skills
-      through hands-on projects. I’m especially interested in frontend
-      development and creating clear, accessible experiences for the web.
-    </p>
+        <article class="card">
+          <div class="card-top">
+            <h3>NoteMaster</h3>
+            <span class="project-number">02</span>
+          </div>
+          <p>A note-taking project designed to help keep thoughts and notes organised.</p>
+          <a
+            class="text-link"
+            href="https://github.com/FlashFlow-Study/NoteMaster"
+            target="_blank"
+            rel="noreferrer"
+          >View on GitHub ↗</a>
+        </article>
+      </div>
+    </section>
 
-    <h2>Contact</h2>
-    <p><a href="mailto:fiyinekisola@gmail.com">Email me</a></p>
+    <section class="container" id="about">
+      <div class="section-heading">
+        <h2>A little about me</h2>
+      </div>
+      <p class="about-copy">
+        I’m currently studying software development and growing my skills by
+        building hands-on projects. I’m especially interested in frontend
+        development, thoughtful design, and making digital experiences that feel
+        clear and welcoming.
+      </p>
+
+      <div class="skills" aria-label="Technical skills">
+        <span class="skill">JavaScript</span>
+        <span class="skill">React</span>
+        <span class="skill">TypeScript</span>
+        <span class="skill">Python</span>
+        <span class="skill">HTML &amp; CSS</span>
+      </div>
+    </section>
+
+    <section class="container" id="contact">
+      <div class="contact-card">
+        <div>
+          <h2>Let’s connect</h2>
+          <p>
+            Have a project idea or want to talk about frontend development?
+            I’d be happy to hear from you.
+          </p>
+        </div>
+        <a class="button" href="mailto:fiyinekisola@gmail.com">Email me</a>
+      </div>
+    </section>
   </main>
+
+  <footer class="container">
+    <div class="footer-inner">
+      <span>© <span id="year"></span> Fiyin Ekisola</span>
+      <a class="text-link" href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const themeToggle = document.querySelector("#theme-toggle");
+    const menuToggle = document.querySelector("#menu-toggle");
+    const navLinks = document.querySelector("#nav-links");
+
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      const isDark = theme === "dark";
+      themeToggle.textContent = isDark ? "Light mode" : "Dark mode";
+      themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light theme" : "Switch to dark theme"
+      );
+      localStorage.setItem("portfolio-theme", theme);
+    }
+
+    const savedTheme = localStorage.getItem("portfolio-theme");
+    setTheme(savedTheme || "light");
+
+    themeToggle.addEventListener("click", () => {
+      const currentTheme = document.documentElement.dataset.theme;
+      setTheme(currentTheme === "dark" ? "light" : "dark");
+    });
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
